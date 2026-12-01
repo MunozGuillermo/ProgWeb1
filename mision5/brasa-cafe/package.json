@@ -1,0 +1,14 @@
+{
+  "name": "brasa-cafe",
+  "version": "1.0.0",
+  "description": "Landing page de Brasa Café maquetada con Tailwind CSS v4",
+  "private": true,
+  "scripts": {
+    "dev": "tailwindcss -i ./src/css/main.css -o ./dist/styles.css --watch",
+    "build": "tailwindcss -i ./src/css/main.css -o ./dist/styles.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}
