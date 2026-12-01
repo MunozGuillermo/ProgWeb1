@@ -1,0 +1,17 @@
+/* Sistema de diseño de Brasa Café: todos los tokens viven aquí */
+@theme {
+  /* Paleta propia: brasa (acento) y tierra (neutros cálidos) */
+  --color-brasa-50: #fff4ed;
+  --color-brasa-100: #ffe5d3;
+  --color-brasa-300: #ffa66b;
+  --color-brasa-500: #f2630f;
+  --color-brasa-600: #d94d06;
+  --color-brasa-700: #b33a08;
+  --color-crema: #fbf6ee;
+  --color-tierra-100: #efe6d8;
+  --color-tierra-300: #c9b79c;
+  --color-tierra-600: #6b5238;
+  --color-tierra-800: #3a2a1b;
+  --color-tierra-900: #261a10;
+  --color-tierra-950: #170f08;
+}
