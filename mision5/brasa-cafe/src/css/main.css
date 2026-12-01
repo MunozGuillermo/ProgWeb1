@@ -1,2 +1,5 @@
 @import "tailwindcss";
 @import "./theme.css";
+
+/* Modo oscuro controlado por la clase .dark en <html> (permite botón manual) */
+@custom-variant dark (&:where(.dark, .dark *));

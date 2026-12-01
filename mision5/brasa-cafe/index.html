@@ -14,11 +14,27 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Evita el parpadeo: aplica el tema guardado antes de pintar
+      try {
+        const guardado = localStorage.getItem("tema");
+        const oscuro = guardado
+          ? guardado === "oscuro"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", oscuro);
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="./dist/styles.css" />
   </head>
   <body
     class="bg-crema font-sans text-tierra-800 antialiased dark:bg-tierra-950 dark:text-tierra-100"
   >
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-30 focus:rounded-full focus:bg-brasa-600 focus:px-4 focus:py-2 focus:text-white"
+      >Saltar al contenido</a
+    >
+
     <header
       class="sticky top-0 z-20 border-b border-tierra-100 bg-crema/90 backdrop-blur dark:border-tierra-800 dark:bg-tierra-950/90"
     >
@@ -55,14 +71,41 @@
             >Opiniones</a
           >
         </nav>
+        <button
+          id="tema-btn"
+          type="button"
+          aria-label="Cambiar entre modo claro y oscuro"
+          class="mr-2 ml-auto rounded-full border border-tierra-300 px-4 py-2 text-sm font-semibold md:ml-0 dark:border-tierra-600"
+        >
+          Tema
+        </button>
+        <button
+          id="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-movil"
+          class="rounded-full border border-tierra-300 px-4 py-2 text-sm font-semibold md:hidden dark:border-tierra-600"
+        >
+          Menú
+        </button>
       </div>
+      <nav
+        id="menu-movil"
+        aria-label="Móvil"
+        class="hidden flex-col gap-1 border-t border-tierra-100 px-5 py-3 md:hidden dark:border-tierra-800"
+      >
+        <a href="#cafes" class="py-2">Cafés</a>
+        <a href="#proceso" class="py-2">Proceso</a>
+        <a href="#suscripcion" class="py-2">Suscripción</a>
+        <a href="#opiniones" class="py-2">Opiniones</a>
+      </nav>
     </header>
 
-    <main>
+    <main id="contenido">
       <section
         class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-section lg:grid-cols-2"
       >
-        <div>
+        <div class="motion-safe:animate-aparecer">
           <p
             class="mb-4 inline-block rounded-full bg-brasa-100 px-4 py-1 text-sm font-semibold text-brasa-700 dark:bg-tierra-800 dark:text-brasa-300"
           >
@@ -114,7 +157,279 @@
         </div>
       </section>
 
-      <!-- Aquí irán las siguientes secciones -->
+      <section
+        class="border-y border-tierra-100 bg-white/60 dark:border-tierra-800 dark:bg-tierra-900"
+      >
+        <dl
+          class="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-10 text-center sm:flex-row sm:justify-between"
+        >
+          <div>
+            <dt class="text-sm text-tierra-600 dark:text-tierra-300">
+              Fincas aliadas
+            </dt>
+            <dd
+              class="font-display text-4xl font-extrabold text-brasa-600 dark:text-brasa-300"
+            >
+              14
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm text-tierra-600 dark:text-tierra-300">
+              Horas hasta tu puerta
+            </dt>
+            <dd
+              class="font-display text-4xl font-extrabold text-brasa-600 dark:text-brasa-300"
+            >
+              48
+            </dd>
+          </div>
+          <div>
+            <dt class="text-sm text-tierra-600 dark:text-tierra-300">
+              Suscriptores felices
+            </dt>
+            <dd
+              class="font-display text-4xl font-extrabold text-brasa-600 dark:text-brasa-300"
+            >
+              3.200
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="cafes" class="mx-auto max-w-6xl px-5 py-section">
+        <h2 class="font-display text-3xl font-extrabold sm:text-4xl">
+          Tres cafés, tres caracteres
+        </h2>
+        <p class="mt-3 max-w-prose text-tierra-600 dark:text-tierra-300">
+          Rotamos origen cada temporada. Estos son los de ahora.
+        </p>
+        <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <li class="rounded-card bg-white p-7 shadow-card dark:bg-tierra-900">
+            <span
+              class="text-sm font-semibold uppercase tracking-wide text-brasa-600 dark:text-brasa-300"
+              >Etiopía · Lavado</span
+            >
+            <h3 class="mt-2 font-display text-2xl font-extrabold">
+              Yirgacheffe
+            </h3>
+            <p class="mt-3 text-tierra-600 dark:text-tierra-300">
+              Floral y cítrico. Jazmín, bergamota y un final de miel.
+            </p>
+            <p class="mt-5 font-semibold">12 € · 250 g</p>
+          </li>
+          <li class="rounded-card bg-white p-7 shadow-card dark:bg-tierra-900">
+            <span
+              class="text-sm font-semibold uppercase tracking-wide text-brasa-600 dark:text-brasa-300"
+              >Colombia · Natural</span
+            >
+            <h3 class="mt-2 font-display text-2xl font-extrabold">Huila</h3>
+            <p class="mt-3 text-tierra-600 dark:text-tierra-300">
+              Dulce y redondo. Caramelo, cacao y fruta roja madura.
+            </p>
+            <p class="mt-5 font-semibold">11 € · 250 g</p>
+          </li>
+          <li
+            class="rounded-card bg-white p-7 shadow-card sm:col-span-2 lg:col-span-1 dark:bg-tierra-900"
+          >
+            <span
+              class="text-sm font-semibold uppercase tracking-wide text-brasa-600 dark:text-brasa-300"
+              >Brasil · Honey</span
+            >
+            <h3 class="mt-2 font-display text-2xl font-extrabold">
+              Mantiqueira
+            </h3>
+            <p class="mt-3 text-tierra-600 dark:text-tierra-300">
+              Cuerpo cremoso. Nuez tostada, chocolate con leche y panela.
+            </p>
+            <p class="mt-5 font-semibold">10 € · 250 g</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="proceso" class="bg-tierra-800 text-crema dark:bg-tierra-900">
+        <div class="mx-auto max-w-6xl px-5 py-section">
+          <h2 class="font-display text-3xl font-extrabold sm:text-4xl">
+            Del grano a tu taza
+          </h2>
+          <ol class="mt-10 grid gap-8 md:grid-cols-3">
+            <li class="flex gap-4 md:flex-col">
+              <span
+                class="flex size-12 shrink-0 items-center justify-center rounded-full bg-brasa-500 font-display text-xl font-extrabold"
+                >1</span
+              >
+              <div>
+                <h3 class="font-semibold">Elegimos</h3>
+                <p class="mt-1 text-tierra-300">
+                  Catamos más de 40 lotes y nos quedamos con tres.
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-4 md:flex-col">
+              <span
+                class="flex size-12 shrink-0 items-center justify-center rounded-full bg-brasa-500 font-display text-xl font-extrabold"
+                >2</span
+              >
+              <div>
+                <h3 class="font-semibold">Tostamos</h3>
+                <p class="mt-1 text-tierra-300">
+                  Lotes pequeños cada lunes: nunca café de almacén.
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-4 md:flex-col">
+              <span
+                class="flex size-12 shrink-0 items-center justify-center rounded-full bg-brasa-500 font-display text-xl font-extrabold"
+                >3</span
+              >
+              <div>
+                <h3 class="font-semibold">Enviamos</h3>
+                <p class="mt-1 text-tierra-300">
+                  Embalaje compostable, en tu buzón en 48 horas.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="suscripcion" class="mx-auto max-w-6xl px-5 py-section">
+        <h2
+          class="text-center font-display text-3xl font-extrabold sm:text-4xl"
+        >
+          Elige tu ritmo
+        </h2>
+        <div class="mt-10 grid items-stretch gap-6 md:grid-cols-3">
+          <article
+            class="flex flex-col rounded-card border border-tierra-100 bg-white p-8 dark:border-tierra-800 dark:bg-tierra-900"
+          >
+            <h3 class="font-display text-xl font-extrabold">Curioso</h3>
+            <p class="mt-4 font-display text-4xl font-extrabold">
+              11 €<span
+                class="text-base font-normal text-tierra-600 dark:text-tierra-300"
+                >/mes</span
+              >
+            </p>
+            <ul
+              class="mt-6 flex-1 space-y-2 text-tierra-600 dark:text-tierra-300"
+            >
+              <li>1 café de 250 g</li>
+              <li>Envío gratis</li>
+            </ul>
+            <a
+              href="#"
+              class="mt-8 rounded-full border-2 border-brasa-600 px-6 py-3 text-center font-semibold text-brasa-700 hover:bg-brasa-50 dark:border-brasa-300 dark:text-brasa-300 dark:hover:bg-tierra-800"
+              >Suscribirme</a
+            >
+          </article>
+          <article
+            class="flex flex-col rounded-card bg-brasa-600 p-8 text-white shadow-card md:-my-4"
+          >
+            <p class="text-sm font-semibold uppercase tracking-wide">
+              El más popular
+            </p>
+            <h3 class="font-display text-xl font-extrabold">Diario</h3>
+            <p class="mt-4 font-display text-4xl font-extrabold">
+              20 €<span class="text-base font-normal opacity-90">/mes</span>
+            </p>
+            <ul class="mt-6 flex-1 space-y-2">
+              <li>2 cafés de 250 g</li>
+              <li>Envío gratis</li>
+              <li>Cambia de origen cuando quieras</li>
+            </ul>
+            <a
+              href="#"
+              class="mt-8 rounded-full bg-white px-6 py-3 text-center font-semibold text-brasa-700 hover:bg-brasa-50"
+              >Suscribirme</a
+            >
+          </article>
+          <article
+            class="flex flex-col rounded-card border border-tierra-100 bg-white p-8 dark:border-tierra-800 dark:bg-tierra-900"
+          >
+            <h3 class="font-display text-xl font-extrabold">Oficina</h3>
+            <p class="mt-4 font-display text-4xl font-extrabold">
+              45 €<span
+                class="text-base font-normal text-tierra-600 dark:text-tierra-300"
+                >/mes</span
+              >
+            </p>
+            <ul
+              class="mt-6 flex-1 space-y-2 text-tierra-600 dark:text-tierra-300"
+            >
+              <li>1 kg de café</li>
+              <li>Molido a tu gusto</li>
+            </ul>
+            <a
+              href="#"
+              class="mt-8 rounded-full border-2 border-brasa-600 px-6 py-3 text-center font-semibold text-brasa-700 hover:bg-brasa-50 dark:border-brasa-300 dark:text-brasa-300 dark:hover:bg-tierra-800"
+              >Suscribirme</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section id="opiniones" class="bg-brasa-50 dark:bg-tierra-900">
+        <div
+          class="mx-auto grid max-w-6xl gap-6 px-5 py-section md:grid-cols-2"
+        >
+          <blockquote
+            class="rounded-card bg-white p-8 shadow-card dark:bg-tierra-800"
+          >
+            <p class="font-display text-xl">
+              «Llevo un año suscrito y no he vuelto a comprar café en el súper.»
+            </p>
+            <footer class="mt-4 text-sm text-tierra-600 dark:text-tierra-300">
+              Lucía, Valencia
+            </footer>
+          </blockquote>
+          <blockquote
+            class="rounded-card bg-white p-8 shadow-card dark:bg-tierra-800"
+          >
+            <p class="font-display text-xl">
+              «El Yirgacheffe me ha cambiado las mañanas. Y llega siempre
+              fresquísimo.»
+            </p>
+            <footer class="mt-4 text-sm text-tierra-600 dark:text-tierra-300">
+              Marcos, Bilbao
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-3xl px-5 py-section text-center">
+        <h2 class="font-display text-3xl font-extrabold sm:text-4xl">
+          Tu primera bolsa, con 10 % de descuento
+        </h2>
+        <form
+          class="mt-8 flex flex-col gap-3 sm:flex-row"
+          onsubmit="return false;"
+        >
+          <label for="email" class="sr-only">Correo electrónico</label>
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="tu@correo.com"
+            class="flex-1 rounded-full border-2 border-tierra-300 bg-white px-6 py-3 text-tierra-800 placeholder:text-tierra-600 focus:border-brasa-600 focus:outline-none dark:border-tierra-600 dark:bg-tierra-900 dark:text-tierra-100 dark:placeholder:text-tierra-300"
+          />
+          <button
+            class="rounded-full bg-brasa-600 px-7 py-3 font-semibold text-white hover:bg-brasa-700"
+          >
+            Quiero mi descuento
+          </button>
+        </form>
+      </section>
     </main>
+
+    <footer class="border-t border-tierra-100 dark:border-tierra-800">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-tierra-600 sm:flex-row sm:items-center sm:justify-between dark:text-tierra-300"
+      >
+        <p>© 2026 Brasa Café. Proyecto ficticio para U-tad.</p>
+        <p>Hecho con Tailwind CSS v4</p>
+      </div>
+    </footer>
+    <script defer src="./src/js/menu.js"></script>
+    <script defer src="./src/js/tema.js"></script>
+    <script defer src="./src/js/main.js"></script>
   </body>
 </html>

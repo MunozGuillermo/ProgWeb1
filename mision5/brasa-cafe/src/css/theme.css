@@ -28,3 +28,19 @@
   /* Escala de espaciado propia para las secciones */
   --spacing-section: 5rem;
 }
+
+/* RETO BONUS: animación registrada como utilidad (animate-aparecer) */
+@theme {
+  --animate-aparecer: aparecer 0.8s ease-out both;
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
